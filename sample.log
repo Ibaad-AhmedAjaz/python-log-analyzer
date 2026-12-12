@@ -1,0 +1,14 @@
+2026-12-12 09:00:12 INFO Application started successfully
+2026-12-12 09:01:05 INFO Database connection established
+2026-12-12 09:02:18 WARNING API response time exceeded threshold
+2026-12-12 09:03:22 ERROR Database connection timeout
+2026-12-12 09:03:25 ERROR Database connection timeout
+2026-12-12 09:04:10 INFO Retrying database connection
+2026-12-12 09:04:15 ERROR Authentication token expired
+2026-12-12 09:05:30 WARNING High memory usage detected
+2026-12-12 09:06:12 ERROR API request failed with status 500
+2026-12-12 09:06:45 ERROR Database connection timeout
+2026-12-12 09:07:20 INFO Database connection restored
+2026-12-12 09:08:00 WARNING API response time exceeded threshold
+2026-12-12 09:09:15 ERROR Authentication token expired
+2026-12-12 09:10:30 INFO Application health check passed

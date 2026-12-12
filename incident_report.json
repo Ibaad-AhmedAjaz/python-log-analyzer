@@ -1,0 +1,58 @@
+{
+    "generated_at": "2026-12-12T14:53:56",
+    "total_logs": 14,
+    "severity_summary": {
+        "INFO": 5,
+        "WARNING": 3,
+        "ERROR": 6
+    },
+    "total_errors": 6,
+    "recurring_errors": [
+        {
+            "message": "Database connection timeout",
+            "count": 3
+        },
+        {
+            "message": "Authentication token expired",
+            "count": 2
+        }
+    ],
+    "incidents": [
+        {
+            "line": 4,
+            "timestamp": "2026-12-12 09:03:22",
+            "message": "Database connection timeout",
+            "category": "Database Issue"
+        },
+        {
+            "line": 5,
+            "timestamp": "2026-12-12 09:03:25",
+            "message": "Database connection timeout",
+            "category": "Database Issue"
+        },
+        {
+            "line": 7,
+            "timestamp": "2026-12-12 09:04:15",
+            "message": "Authentication token expired",
+            "category": "Authentication Issue"
+        },
+        {
+            "line": 9,
+            "timestamp": "2026-12-12 09:06:12",
+            "message": "API request failed with status 500",
+            "category": "API Integration Issue"
+        },
+        {
+            "line": 10,
+            "timestamp": "2026-12-12 09:06:45",
+            "message": "Database connection timeout",
+            "category": "Database Issue"
+        },
+        {
+            "line": 13,
+            "timestamp": "2026-12-12 09:09:15",
+            "message": "Authentication token expired",
+            "category": "Authentication Issue"
+        }
+    ]
+}
