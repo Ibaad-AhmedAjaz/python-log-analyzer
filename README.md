@@ -5,6 +5,7 @@ LogScope is a Python-powered application support and incident monitoring tool de
 ## Live Demo
 
 [Open LogScope Dashboard](https://python-log-analyzer.streamlit.app/)
+
 Note: The hosted dashboard demonstrates log analysis. Slack/email alerting and continuous endpoint monitoring require local configuration and execution.
 
 ## Overview
