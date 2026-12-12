@@ -5,7 +5,7 @@ LogScope is a Python-powered application log analysis dashboard designed to help
 
 ## Live Demo
 
-Coming soon.
+[Open LogScope Dashboard](https://python-log-analyzer.streamlit.app/)
 
 ## Overview
 
