@@ -12,3 +12,6 @@
 2026-12-12 09:08:00 WARNING API response time exceeded threshold
 2026-12-12 09:09:15 ERROR Authentication token expired
 2026-12-12 09:10:30 INFO Application health check passed
+2026-12-12 10:05:00 ERROR Server unavailable
+2026-12-12 10:06:00 ERROR Connection refused
+2026-12-12 10:07:00 ERROR Database service down

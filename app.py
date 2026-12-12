@@ -8,6 +8,8 @@ import pandas as pd
 import streamlit as st
 
 from analyzer import analyze_logs, categorize_error
+from alert_engine import detect_critical_incidents, format_alert
+from health_monitor import check_server
 
 
 # --------------------------------------------------
@@ -291,6 +293,76 @@ else:
     st.success("No errors detected.")
 
 
+# --------------------------------------------------
+# CRITICAL INCIDENT ALERTS
+# --------------------------------------------------
+
+st.divider()
+st.markdown("### 🚨 Critical Incident Alerts")
+
+critical_incidents = detect_critical_incidents(incidents)
+
+if critical_incidents:
+
+    st.error(
+        f"{len(critical_incidents)} critical incident(s) detected!"
+    )
+
+    for index, incident in enumerate(critical_incidents, start=1):
+
+        with st.expander(
+            f"Critical Incident #{index}: {incident['message']}"
+        ):
+            st.write(format_alert(incident))
+
+else:
+    st.success("No critical incidents detected in the current logs.")
+# --------------------------------------------------
+# SERVER HEALTH MONITOR
+# --------------------------------------------------
+
+st.divider()
+st.markdown("### 🌐 Server Health Monitor")
+
+server_url = st.text_input(
+    "Enter server URL",
+    placeholder="https://www.google.com"
+)
+
+if st.button("Check Server Health"):
+
+    if not server_url.startswith(("http://", "https://")):
+        st.warning("Please enter a valid HTTP or HTTPS URL.")
+
+    else:
+        with st.spinner("Checking server availability..."):
+
+            health_result = check_server(server_url)
+
+        status = health_result["status"]
+
+        if status == "UP":
+            st.success("Server is UP")
+
+        else:
+            st.error("Server is DOWN")
+
+        metric1, metric2 = st.columns(2)
+
+        metric1.metric(
+            "HTTP Status Code",
+            health_result.get("status_code") or "Unavailable"
+        )
+
+        response_time = health_result.get("response_time_ms")
+
+        metric2.metric(
+            "Response Time",
+            f"{response_time} ms" if response_time is not None else "N/A"
+        )
+
+        if health_result.get("error"):
+            st.caption(f"Error details: {health_result['error']}")
 # --------------------------------------------------
 # INCIDENT EXPLORER
 # --------------------------------------------------
